@@ -1,0 +1,27 @@
+import type { HomeSectionConfigItem } from '../types/streaming';
+
+export const DEFAULT_HOME_SECTIONS: HomeSectionConfigItem[] = [
+  { id: 'continueWatching', enabled: true, order: 1, titleAr: 'متابعة المشاهدة', titleEn: 'Continue Watching' },
+  { id: 'favoriteChannels', enabled: true, order: 2, titleAr: 'قنواتي المفضلة', titleEn: 'Favorite Channels' },
+  { id: 'liveTv', enabled: true, order: 3, titleAr: 'البث التلفزيوني المباشر', titleEn: 'Live TV' },
+  { id: 'sportsChannels', enabled: true, order: 4, titleAr: 'قنوات الرياضة والبطولات', titleEn: 'Sports Networks' },
+  { id: 'latestMovies', enabled: true, order: 5, titleAr: 'أحدث الأفلام', titleEn: 'Latest Movies' },
+  { id: 'latestSeries', enabled: true, order: 6, titleAr: 'أحدث المسلسلات', titleEn: 'Latest Series' },
+  { id: 'latestEpisodes', enabled: true, order: 7, titleAr: 'أحدث الحلقات المضافة', titleEn: 'Latest Episodes' },
+  { id: 'egyptianMovies', enabled: true, order: 8, titleAr: 'أفلام مصرية', titleEn: 'Egyptian Movies' },
+  { id: 'arabicMovies', enabled: true, order: 9, titleAr: 'أفلام عربية', titleEn: 'Arabic Movies' },
+  { id: 'arabicSeries', enabled: true, order: 10, titleAr: 'مسلسلات عربية', titleEn: 'Arabic Series' },
+  { id: 'foreignMovies', enabled: true, order: 11, titleAr: 'أفلام أجنبية', titleEn: 'Foreign Movies' },
+  { id: 'foreignSeries', enabled: true, order: 12, titleAr: 'مسلسلات أجنبية', titleEn: 'Foreign Series' },
+  { id: 'turkishMovies', enabled: true, order: 13, titleAr: 'أفلام تركية', titleEn: 'Turkish Movies' },
+  { id: 'turkishSeries', enabled: true, order: 14, titleAr: 'مسلسلات تركية', titleEn: 'Turkish Series' },
+  { id: 'koreanMovies', enabled: true, order: 15, titleAr: 'أفلام كورية', titleEn: 'Korean Movies' },
+  { id: 'koreanSeries', enabled: true, order: 16, titleAr: 'مسلسلات كورية', titleEn: 'Korean Series' },
+  { id: 'indianMovies', enabled: true, order: 17, titleAr: 'أفلام هندية', titleEn: 'Indian Movies' },
+  { id: 'ramadanSeries', enabled: true, order: 18, titleAr: 'مسلسلات رمضان', titleEn: 'Ramadan Series' },
+  { id: 'anime', enabled: true, order: 19, titleAr: 'الأنيمي', titleEn: 'Anime' },
+  { id: 'top10', enabled: true, order: 20, titleAr: 'أفضل 10 في CineMax', titleEn: 'Top 10 on CineMax' },
+  { id: 'topRated', enabled: true, order: 21, titleAr: 'الأعلى تقييماً', titleEn: 'Top Rated' },
+  { id: 'movies2026', enabled: true, order: 22, titleAr: 'أفلام 2026', titleEn: '2026 Movies' },
+  { id: 'comingSoon', enabled: true, order: 23, titleAr: 'قريباً في السينما', titleEn: 'Coming Soon' },
+];

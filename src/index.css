@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #050505;
+    --bg-surface: #0D0D0D;
+    --bg-elevated: #181818;
+    --accent-crimson: #E50914;
+    --accent-crimson-dark: #B20710;
+  }
+
+  html {
+    background-color: #050505;
+    color: #f5f5f5;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #050505;
+  }
+
+  [dir="ltr"] body {
+    font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  [dir="rtl"] body {
+    font-family: 'IBM Plex Sans Arabic', 'Alexandria', system-ui, -apple-system, sans-serif;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3 {
+    font-family: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+
+  [dir="ltr"] h1,
+  [dir="ltr"] h2,
+  [dir="ltr"] h3 {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+[data-tv-focus="true"]:focus-visible {
+  outline: 2px solid #E50914;
+  outline-offset: 2px;
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.cinema-card-shadow {
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes cinemaxShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cinemax-shimmer {
+  background: linear-gradient(90deg, #101010 25%, #1c1c1c 50%, #101010 75%);
+  background-size: 200% 100%;
+  animation: cinemaxShimmer 1.6s infinite linear;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 14s ease-out forwards;
+  will-change: transform;
+}

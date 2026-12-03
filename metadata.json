@@ -1,0 +1,8 @@
+{
+  "name": "CineMax",
+  "description": "منصة البث السينمائية الفاخرة للأفلام والمسلسلات — CineMax Premium Bilingual Streaming Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

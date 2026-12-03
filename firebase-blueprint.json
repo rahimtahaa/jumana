@@ -1,0 +1,671 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public/account profile of a CineMax platform user (PII email isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "preferredLang": { "type": "string", "enum": ["ar", "en"] },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "isBanned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLang", "role", "isBanned", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII-isolated private user information (email).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "Catalog movie imported from TMDB or licensed providers.",
+      "type": "object",
+      "properties": {
+        "tmdbId": { "type": "number" },
+        "imdbId": { "type": "string", "maxLength": 32 },
+        "traktId": { "type": "number" },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "alternateNames": { "type": "array" },
+        "overviewAr": { "type": "string", "maxLength": 4000 },
+        "overviewEn": { "type": "string", "maxLength": 4000 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "posterFallbackUrls": { "type": "array" },
+        "backdropFallbackUrls": { "type": "array" },
+        "releaseDate": { "type": "string", "maxLength": 32 },
+        "releaseYear": { "type": "number" },
+        "runtime": { "type": "number" },
+        "voteAverage": { "type": "number" },
+        "popularity": { "type": "number" },
+        "originalLanguage": { "type": "string", "maxLength": 16 },
+        "productionCountries": { "type": "string", "maxLength": 200 },
+        "countries": { "type": "array" },
+        "originRegion": { "type": "string", "enum": ["arab", "foreign", "turkish", "korean", "indian", "animation", "family"] },
+        "genres": { "type": "array" },
+        "cast": { "type": "array" },
+        "castProfiles": { "type": "array" },
+        "crewProfiles": { "type": "array" },
+        "director": { "type": "string", "maxLength": 200 },
+        "writer": { "type": "string", "maxLength": 200 },
+        "productionCompany": { "type": "string", "maxLength": 250 },
+        "trailerKey": { "type": "string", "maxLength": 120 },
+        "trailers": { "type": "array" },
+        "lockedFields": { "type": "array" },
+        "isDraft": { "type": "boolean" },
+        "firstPublishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Available", "External", "Pending", "Unavailable"] },
+        "viewsCount": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "manualOverride": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tmdbId", "titleAr", "titleEn", "releaseYear", "status", "viewsCount", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "Catalog TV series imported from TMDB or licensed providers.",
+      "type": "object",
+      "properties": {
+        "tmdbId": { "type": "number" },
+        "imdbId": { "type": "string", "maxLength": 32 },
+        "traktId": { "type": "number" },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "alternateNames": { "type": "array" },
+        "overviewAr": { "type": "string", "maxLength": 4000 },
+        "overviewEn": { "type": "string", "maxLength": 4000 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "posterFallbackUrls": { "type": "array" },
+        "backdropFallbackUrls": { "type": "array" },
+        "firstAirDate": { "type": "string", "maxLength": 32 },
+        "releaseYear": { "type": "number" },
+        "voteAverage": { "type": "number" },
+        "popularity": { "type": "number" },
+        "originalLanguage": { "type": "string", "maxLength": 16 },
+        "productionCountries": { "type": "string", "maxLength": 200 },
+        "countries": { "type": "array" },
+        "originRegion": { "type": "string", "enum": ["arab", "turkish", "korean", "foreign", "animation"] },
+        "genres": { "type": "array" },
+        "cast": { "type": "array" },
+        "castProfiles": { "type": "array" },
+        "crewProfiles": { "type": "array" },
+        "creator": { "type": "string", "maxLength": 200 },
+        "writer": { "type": "string", "maxLength": 200 },
+        "productionCompany": { "type": "string", "maxLength": 250 },
+        "seasonsCount": { "type": "number" },
+        "episodesCount": { "type": "number" },
+        "trailerKey": { "type": "string", "maxLength": 120 },
+        "trailers": { "type": "array" },
+        "lockedFields": { "type": "array" },
+        "isDraft": { "type": "boolean" },
+        "firstPublishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Available", "External", "Pending", "Unavailable"] },
+        "viewsCount": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "isRamadan": { "type": "boolean" },
+        "manualOverride": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tmdbId", "titleAr", "titleEn", "releaseYear", "seasonsCount", "episodesCount", "status", "viewsCount", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "Season": {
+      "title": "Season",
+      "description": "Season belonging to a series.",
+      "type": "object",
+      "properties": {
+        "seriesId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seasonNumber": { "type": "number" },
+        "nameAr": { "type": "string", "maxLength": 300 },
+        "nameEn": { "type": "string", "maxLength": 300 },
+        "overviewAr": { "type": "string", "maxLength": 3000 },
+        "overviewEn": { "type": "string", "maxLength": 3000 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "airDate": { "type": "string", "maxLength": 32 },
+        "episodeCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seriesId", "seasonNumber", "nameAr", "nameEn", "episodeCount", "createdAt", "updatedAt"]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Episode belonging to a series and season.",
+      "type": "object",
+      "properties": {
+        "seriesId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seasonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seasonNumber": { "type": "number" },
+        "episodeNumber": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "nameAr": { "type": "string", "maxLength": 300 },
+        "nameEn": { "type": "string", "maxLength": 300 },
+        "overviewAr": { "type": "string", "maxLength": 3000 },
+        "overviewEn": { "type": "string", "maxLength": 3000 },
+        "stillPath": { "type": "string", "maxLength": 1000 },
+        "runtime": { "type": "number" },
+        "airDate": { "type": "string", "maxLength": 32 },
+        "trailerKey": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Available", "External", "Pending", "Unavailable"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seriesId", "seasonId", "seasonNumber", "episodeNumber", "nameAr", "nameEn", "status", "createdAt", "updatedAt"]
+    },
+    "VideoProvider": {
+      "title": "VideoProvider",
+      "description": "Licensed video provider configuration (no secret keys stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "providerKey": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["youtube", "internet_archive", "hls_feed", "dash_feed", "embed_api"] },
+        "apiBaseUrl": { "type": "string", "maxLength": 500 },
+        "envSecretName": { "type": "string", "maxLength": 100 },
+        "requiresApiKey": { "type": "boolean" },
+        "supportsEmbed": { "type": "boolean" },
+        "isEnabled": { "type": "boolean" },
+        "priority": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "providerKey", "type", "requiresApiKey", "supportsEmbed", "isEnabled", "priority", "createdAt", "updatedAt"]
+    },
+    "VideoSource": {
+      "title": "VideoSource",
+      "description": "Verified video playback source discovered for a movie, episode, or anime.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "episode", "anime"] },
+        "seasonId": { "type": "string", "maxLength": 128 },
+        "episodeId": { "type": "string", "maxLength": 128 },
+        "tmdbId": { "type": "number" },
+        "imdbId": { "type": "string", "maxLength": 32 },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["direct", "embed", "external"] },
+        "sourceUrl": { "type": "string", "maxLength": 1500 },
+        "streamType": { "type": "string", "enum": ["html5", "hls", "dash", "youtube", "embed", "external"] },
+        "playbackUrl": { "type": "string", "maxLength": 1500 },
+        "embedUrl": { "type": "string", "maxLength": 1500 },
+        "externalUrl": { "type": "string", "maxLength": 1500 },
+        "quality": { "type": "string", "maxLength": 32 },
+        "language": { "type": "string", "maxLength": 32 },
+        "subtitle": { "type": "string", "maxLength": 1500 },
+        "allowEmbed": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "isPinned": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "isVerified": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["valid", "broken", "external_only", "unverified"] },
+        "iframeMode": { "type": "string", "enum": ["auto", "strict_sandbox", "relaxed_sandbox", "verified_unsandboxed", "official_external", "external_only"] },
+        "sandboxNote": { "type": "string", "maxLength": 300 },
+        "matchedTitle": { "type": "string", "maxLength": 300 },
+        "matchedYear": { "type": "number" },
+        "lastCheckedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "contentType", "providerId", "providerName", "streamType", "allowEmbed", "isVerified", "verificationStatus", "lastCheckedAt", "createdAt", "updatedAt"]
+    },
+    "WatchHistory": {
+      "title": "WatchHistory",
+      "description": "User watch progress and continue watching entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series", "anime"] },
+        "episodeId": { "type": "string", "maxLength": 128 },
+        "seasonNumber": { "type": "number" },
+        "episodeNumber": { "type": "number" },
+        "titleAr": { "type": "string", "maxLength": 300 },
+        "titleEn": { "type": "string", "maxLength": 300 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "watchedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentType", "progressSeconds", "durationSeconds", "completed", "watchedAt", "updatedAt"]
+    },
+    "WatchProgress": {
+      "title": "WatchProgress",
+      "description": "Cross-device deduplicated Continue Watching & resume playback record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series", "anime"] },
+        "seasonId": { "type": "string", "maxLength": 128 },
+        "seasonNumber": { "type": "number" },
+        "episodeId": { "type": "string", "maxLength": 128 },
+        "episodeNumber": { "type": "number" },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "titleAr": { "type": "string", "maxLength": 300 },
+        "titleEn": { "type": "string", "maxLength": 300 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "lastWatchedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentType", "progressSeconds", "durationSeconds", "progressPercent", "completed", "lastWatchedAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User saved My List / favorite item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series", "anime", "live"] },
+        "titleAr": { "type": "string", "maxLength": 300 },
+        "titleEn": { "type": "string", "maxLength": 300 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "releaseYear": { "type": "number" },
+        "voteAverage": { "type": "number" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentType", "addedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Genre or curated streaming category.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tmdbGenreId": { "type": "number" },
+        "mediaType": { "type": "string", "enum": ["movie", "series", "both"] },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "nameAr", "nameEn", "mediaType", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "FeaturedContent": {
+      "title": "FeaturedContent",
+      "description": "Curated hero banner item on the home page.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series", "anime"] },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "customTaglineAr": { "type": "string", "maxLength": 400 },
+        "customTaglineEn": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "contentType", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "LiveChannel": {
+      "title": "LiveChannel",
+      "description": "Admin-managed live TV broadcast channel.",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "altNames": { "type": "array" },
+        "network": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "backdropUrl": { "type": "string", "maxLength": 1000 },
+        "country": { "type": "string", "maxLength": 64 },
+        "countryFlag": { "type": "string", "maxLength": 16 },
+        "countryNameAr": { "type": "string", "maxLength": 100 },
+        "countryNameEn": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["general", "qatar", "gulf", "arabic", "sports", "news", "movies", "series", "kids", "anime", "documentary", "religious", "music", "entertainment", "educational", "business", "international"] },
+        "streamType": { "type": "string", "enum": ["hls", "html5", "dash", "embed", "youtube", "playlist"] },
+        "streamUrl": { "type": "string", "maxLength": 1500 },
+        "embedUrl": { "type": "string", "maxLength": 1500 },
+        "youtubeChannelId": { "type": "string", "maxLength": 128 },
+        "servers": { "type": "array" },
+        "status": { "type": "string", "enum": ["live", "offline", "checking", "error"] },
+        "healthStatus": { "type": "string", "enum": ["healthy", "degraded", "offline", "broken", "unknown"] },
+        "healthCategory": { "type": "string", "enum": ["available", "temporarily_offline", "incompatible", "subscription_required", "geo_blocked", "embed_restricted", "unverified"] },
+        "publishStatus": { "type": "string", "enum": ["published", "draft", "hidden"] },
+        "accessType": { "type": "string", "enum": ["free", "encrypted", "subscription_required", "official_only", "geo_blocked"] },
+        "officialSourceOnly": { "type": "boolean" },
+        "isSportsNetwork": { "type": "boolean" },
+        "iframeMode": { "type": "string", "enum": ["auto", "strict_sandbox", "relaxed_sandbox", "verified_unsandboxed", "official_external", "external_only"] },
+        "sortOrder": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "isFeatured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "lastCheckedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameAr", "nameEn", "category", "streamType", "status", "sortOrder", "isFeatured", "isActive", "createdAt", "updatedAt"]
+    },
+    "Anime": {
+      "title": "Anime",
+      "description": "Catalog anime series or film synced from AniList / TMDB.",
+      "type": "object",
+      "properties": {
+        "anilistId": { "type": "number" },
+        "malId": { "type": "number" },
+        "tmdbId": { "type": "number" },
+        "imdbId": { "type": "string", "maxLength": 32 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "titleRomaji": { "type": "string", "maxLength": 300 },
+        "titleNative": { "type": "string", "maxLength": 300 },
+        "overviewAr": { "type": "string", "maxLength": 4000 },
+        "overviewEn": { "type": "string", "maxLength": 4000 },
+        "posterPath": { "type": "string", "maxLength": 1000 },
+        "backdropPath": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "releaseDate": { "type": "string", "maxLength": 32 },
+        "releaseYear": { "type": "number" },
+        "season": { "type": "string", "maxLength": 32 },
+        "format": { "type": "string", "maxLength": 32 },
+        "episodesCount": { "type": "number" },
+        "seasonsCount": { "type": "number" },
+        "runtime": { "type": "number" },
+        "voteAverage": { "type": "number" },
+        "popularity": { "type": "number" },
+        "genres": { "type": "array" },
+        "studios": { "type": "array" },
+        "castProfiles": { "type": "array" },
+        "crewProfiles": { "type": "array" },
+        "trailerKey": { "type": "string", "maxLength": 120 },
+        "trailers": { "type": "array" },
+        "lockedFields": { "type": "array" },
+        "isDraft": { "type": "boolean" },
+        "firstPublishedAt": { "type": "string", "format": "date-time" },
+        "airingStatus": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["Available", "External", "Pending", "Unavailable"] },
+        "viewsCount": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "manualOverride": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["anilistId", "titleAr", "titleEn", "releaseYear", "episodesCount", "status", "viewsCount", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "Actor": {
+      "title": "Actor",
+      "description": "Actor / crew profile synced from TMDB or manually managed.",
+      "type": "object",
+      "properties": {
+        "tmdbPersonId": { "type": "number" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "nameAr": { "type": "string", "maxLength": 200 },
+        "biography": { "type": "string", "maxLength": 8000 },
+        "biographyAr": { "type": "string", "maxLength": 8000 },
+        "profilePath": { "type": "string", "maxLength": 1000 },
+        "birthday": { "type": "string", "maxLength": 32 },
+        "deathday": { "type": "string", "maxLength": 32 },
+        "placeOfBirth": { "type": "string", "maxLength": 250 },
+        "knownForDepartment": { "type": "string", "maxLength": 100 },
+        "popularity": { "type": "number" },
+        "knownFor": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdAt", "updatedAt"]
+    },
+    "SourceAuditLog": {
+      "title": "SourceAuditLog",
+      "description": "Immutable admin audit log for video source re-linking or diagnostic changes.",
+      "type": "object",
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "previousContentId": { "type": "string", "maxLength": 128 },
+        "nextContentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "previousContentType": { "type": "string", "maxLength": 32 },
+        "nextContentType": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sourceId", "nextContentId", "nextContentType", "adminUid", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Platform-wide configuration (brand name, AdSense toggle, discovery settings).",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platformTaglineAr": { "type": "string", "maxLength": 200 },
+        "platformTaglineEn": { "type": "string", "maxLength": 200 },
+        "brandLogoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "appIconUrl": { "type": "string", "maxLength": 1000 },
+        "brandPrimaryRed": { "type": "string", "maxLength": 32 },
+        "introEnabled": { "type": "boolean" },
+        "introLandscapeUrl": { "type": "string", "maxLength": 1000 },
+        "introPortraitUrl": { "type": "string", "maxLength": 1000 },
+        "introCropPosition": { "type": "string", "maxLength": 64 },
+        "introMutedDefault": { "type": "boolean" },
+        "introSkipEnabled": { "type": "boolean" },
+        "introOncePerSession": { "type": "boolean" },
+        "introMaxWaitMs": { "type": "number" },
+        "heroAutoAdvanceMs": { "type": "number" },
+        "heroConfigJson": { "type": "string", "maxLength": 16000 },
+        "homeSectionsJson": { "type": "string", "maxLength": 16000 },
+        "iframeProfilesJson": { "type": "string", "maxLength": 16000 },
+        "syncScheduleJson": { "type": "string", "maxLength": 16000 },
+        "cacheVersion": { "type": "string", "maxLength": 32 },
+        "adsEnabled": { "type": "boolean" },
+        "adsenseClientId": { "type": "string", "maxLength": 64 },
+        "adsenseSlotHome": { "type": "string", "maxLength": 64 },
+        "adsenseSlotCategory": { "type": "string", "maxLength": 64 },
+        "adsenseSlotDetails": { "type": "string", "maxLength": 64 },
+        "autoDiscoveryEnabled": { "type": "boolean" },
+        "defaultLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "adsEnabled", "autoDiscoveryEnabled", "defaultLanguage", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "ServerReport": {
+      "title": "ServerReport",
+      "description": "User-submitted report for a broken, slow, or mismatched playback server.",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series", "episode", "anime"] },
+        "contentTitle": { "type": "string", "maxLength": 300 },
+        "episodeId": { "type": "string", "maxLength": 128 },
+        "episodeLabel": { "type": "string", "maxLength": 120 },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "contentType", "sourceId", "providerName", "reason", "reporterUid", "status", "createdAt", "updatedAt"]
+    },
+    "ImportJob": {
+      "title": "ImportJob",
+      "description": "Persistent automatic crawler job state and cursor summary.",
+      "type": "object",
+      "properties": {
+        "autoImportEnabled": { "type": "boolean" },
+        "paused": { "type": "boolean" },
+        "intervalMinutes": { "type": "number" },
+        "batchSize": { "type": "number" },
+        "totalImported": { "type": "number" },
+        "totalSkipped": { "type": "number" },
+        "totalFailed": { "type": "number" },
+        "lastRunAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["autoImportEnabled", "paused", "intervalMinutes", "batchSize", "updatedAt"]
+    },
+    "ImportLog": {
+      "title": "ImportLog",
+      "description": "Immutable automatic or manual import batch execution log.",
+      "type": "object",
+      "properties": {
+        "bucket": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "mode": { "type": "string", "maxLength": 64 },
+        "imported": { "type": "number" },
+        "skipped": { "type": "number" },
+        "failed": { "type": "number" },
+        "message": { "type": "string", "maxLength": 1000 },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bucket", "imported", "skipped", "failed", "adminUid", "createdAt"]
+    },
+    "DiagnosticsProbe": {
+      "title": "DiagnosticsProbe",
+      "description": "Ephemeral owner-scoped admin write probe for save/publish diagnostics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phase": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phase", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Trusted administrator grant documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile settings and non-PII account fields."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated private user metadata (email)."
+    },
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "Catalog movies."
+    },
+    "/series/{seriesId}": {
+      "schema": { "$ref": "#/entities/Series" },
+      "description": "Catalog TV series."
+    },
+    "/seasons/{seasonId}": {
+      "schema": { "$ref": "#/entities/Season" },
+      "description": "TV series seasons."
+    },
+    "/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "TV series episodes."
+    },
+    "/videoProviders/{providerId}": {
+      "schema": { "$ref": "#/entities/VideoProvider" },
+      "description": "Admin-managed licensed video provider definitions."
+    },
+    "/videoSources/{sourceId}": {
+      "schema": { "$ref": "#/entities/VideoSource" },
+      "description": "Verified video playback sources linked to movies, episodes, or anime."
+    },
+    "/watchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistory" },
+      "description": "Per-user watch history and resume progress."
+    },
+    "/watchProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/WatchProgress" },
+      "description": "Cross-device Continue Watching sync progress per user and title."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Per-user saved favorites list."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Streaming genres and categories."
+    },
+    "/featuredContent/{featuredId}": {
+      "schema": { "$ref": "#/entities/FeaturedContent" },
+      "description": "Curated hero banner items."
+    },
+    "/liveChannels/{channelId}": {
+      "schema": { "$ref": "#/entities/LiveChannel" },
+      "description": "Admin-managed live television channels."
+    },
+    "/anime/{animeId}": {
+      "schema": { "$ref": "#/entities/Anime" },
+      "description": "Anime series and films catalog synced from AniList and TMDB."
+    },
+    "/actors/{actorId}": {
+      "schema": { "$ref": "#/entities/Actor" },
+      "description": "Actor profiles synced from TMDB and linked to catalog works."
+    },
+    "/sourceAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SourceAuditLog" },
+      "description": "Immutable admin audit logs for source re-linking."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Public platform branding & AdSense display settings."
+    },
+    "/serverReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ServerReport" },
+      "description": "User reports of broken or mismatched playback servers."
+    },
+    "/importJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ImportJob" },
+      "description": "Admin auto-import scheduler state and counters."
+    },
+    "/importLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ImportLog" },
+      "description": "Immutable admin import execution logs."
+    },
+    "/diagnosticsProbes/{probeId}": {
+      "schema": { "$ref": "#/entities/DiagnosticsProbe" },
+      "description": "Ephemeral owner-scoped admin write probe records for permission diagnostics."
+    }
+  }
+}
